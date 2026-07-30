@@ -134,9 +134,9 @@ if (checkingAuth) {
 
           {/* LEFT PANEL */}
 
-          <div className="bg-blue-50 border border-blue-100 rounded-2xl shadow-lg p-6 h-fit border border-gray-200">
+          <div className="bg-blue-50 rounded-2xl shadow-xl p-6 h-fit border border-gray-200">
 
-            <h2 className="text-2xl font-bold mb-6">
+            <h2 className="text-2xl font-bold text-slate-900 mb-6">
               Plan Your Trip
             </h2>
 
@@ -161,12 +161,12 @@ if (checkingAuth) {
 
               <input
                 type="number"
-                className="border rounded-lg p-3 w-full"
+                className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 placeholder:text-gray-500 focus:border-blue-500 focus:outline-none"
                 value={days}
                 onChange={(e) => setDays(Number(e.target.value))}
               />
 
-              <label className="flex items-center gap-2">
+              <label className="flex items-center gap-2 text-gray-800 font-medium">
                 <input
                   type="checkbox"
                   checked={rainyDay}
@@ -192,13 +192,13 @@ hover:scale-105 transition-transform duration-200 shadow-lg"
           <div className="lg:col-span-2">
 
             {!trip && (
-              <div className="bg-blue-50 border border-blue-100 rounded-2xl shadow-lg border border-gray-200 p-10 text-center">
+              <div className="bg-blue-50  rounded-2xl shadow-xl border border-gray-200 p-10 text-center">
 
-                <h2 className="text-3xl font-bold mb-4">
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">
                   Welcome to PlanVoyage
                 </h2>
 
-                <p className="text-gray-600">
+                <p className="text-lg text-gray-700">
                   Enter your destination and let AI create the perfect itinerary.
                 </p>
 
@@ -207,7 +207,7 @@ hover:scale-105 transition-transform duration-200 shadow-lg"
 
            {trip && (
   <div className="space-y-6">
-    <div className="flex gap-3 bg-white rounded-2xl shadow-xl border border-gray-200 p-3">
+    <div className="flex flex-wrap items-center gap-3 bg-white rounded-2xl shadow-xl border border-gray-200 p-3">
 
   <button
     onClick={() => setActiveTab("itinerary")}
@@ -241,18 +241,18 @@ hover:scale-105 transition-transform duration-200 shadow-lg"
   >
      Packing
   </button>
-  <div className="flex justify-end gap-3">
+  <div className="flex flex-col sm:flex-row sm:justify-end gap-3 w-full sm:w-auto">
 
   <button
     onClick={saveTrip}
-    className="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-xl font-semibold shadow-lg"
+    className="w-full sm:w-auto bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-xl font-semibold shadow-lg transition"
   >
      Save Trip
   </button>
 
   <button
     onClick={() => downloadTripPDF(trip)}
-    className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl font-semibold shadow-lg"
+    className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-xl font-semibold shadow-lg transition"
   >
      Download PDF
   </button>
